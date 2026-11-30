@@ -1291,7 +1291,7 @@ __metadata:
   dependencies:
     "@busy-bar-apps/bar-kit": "workspace:0.0.1"
     convex: "npm:1.47.0"
-    convex-test: "npm:0.0.71"
+    convex-test: "npm:0.0.73"
   languageName: unknown
   linkType: soft
 
@@ -4055,12 +4055,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"convex-test@npm:0.0.71":
-  version: 0.0.71
-  resolution: "convex-test@npm:0.0.71"
+"convex-test@npm:0.0.73":
+  version: 0.0.73
+  resolution: "convex-test@npm:0.0.73"
   peerDependencies:
-    convex: ^1.43.0
-  checksum: 10c0/f2e2349cbea97dfda8cdfbb06f27813fa8176884b5c17347f3beef02b00efe1c48b01a3d78aaa9418ba8e49611858b54e247042a48cf43e5ee43b1192a91220e
+    convex: ^1.46.0
+  checksum: 10c0/31cdfd81ec37fa147c8149f9fedccf565edc7efbad907e2a67901d3531e9537490af237f66d29758b1b81850f1efc8fb80760e592d7f840bb2209fb413287e63
   languageName: node
   linkType: hard
 
