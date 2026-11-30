@@ -8,6 +8,6 @@
     "convex": "1.47.0"
   },
   "devDependencies": {
-    "convex-test": "0.0.71"
+    "convex-test": "0.0.73"
   }
 }
