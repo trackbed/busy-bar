@@ -18,12 +18,16 @@ afterEach(() => {
 });
 
 async function team(...names: string[]) {
-  vi.useFakeTimers({ now: NOW });
+  // Set the team up a minute early: convex-test starts no transaction before
+  // the last commit, so a clock frozen at NOW through the setup would run the
+  // test's own mutations a millisecond late.
+  vi.useFakeTimers({ now: NOW - MINUTE });
   const t = convexTest(schema, modules);
   const keys = new Map<string, string>();
   for (const name of names) {
     keys.set(name, (await t.mutation(internal.bars.add, { name })).key);
   }
+  vi.setSystemTime(NOW);
   const key = (name: string): string => keys.get(name) ?? '';
   const board = async (name: string) =>
     await t.query(api.team.board, { key: key(name) });
