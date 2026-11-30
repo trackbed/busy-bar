@@ -101,7 +101,9 @@ installs with `--locked`. Policy → [dependencies.md](dependencies.md).
   config tells mypy to analyse it anyway (`follow_untyped_imports`).
 - **pytest** uses its native TOML configuration in strict mode, turns
   warnings into errors, and runs `async def` tests directly
-  (`asyncio_mode = "auto"`).
+  (`asyncio_mode = "auto"`). Async fixtures get a fresh event loop per test
+  (`asyncio_default_fixture_loop_scope = "function"`); pytest-asyncio warns,
+  and so fails, when that option is unset.
 
 ## busylib Gotchas
 
