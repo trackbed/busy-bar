@@ -17,6 +17,16 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+/**
+ * Moves a fake clock one millisecond past the team's setup. convex-test
+ * starts no transaction before the last commit, so on a clock frozen through
+ * the setup the test's own mutations would run, and schedule, a millisecond
+ * late. A longer step would bring the bars' offline checks into the test.
+ */
+function afterSetup(): void {
+  vi.advanceTimersByTime(1);
+}
+
 /** A team whose bars all report free, unless told otherwise. */
 async function team(
   names: readonly string[],
@@ -143,6 +153,7 @@ describe('knocks:answer', () => {
   it('answers, and the answer shows on the knocking bar for a while', async () => {
     vi.useFakeTimers();
     const { t, keyOf, knock, knocks, waiting } = await team(['Anna', 'Ben']);
+    afterSetup();
     await knock('Anna', 'Ben');
 
     await t.mutation(api.knocks.answer, {
@@ -202,6 +213,7 @@ describe('knocks:expire', () => {
   it('expires a knock nobody answered, then forgets it', async () => {
     vi.useFakeTimers();
     const { t, knock, knocks } = await team(['Anna', 'Ben']);
+    afterSetup();
     await knock('Anna', 'Ben');
 
     vi.advanceTimersByTime(KNOCK_WAIT_MS);
